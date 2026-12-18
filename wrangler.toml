@@ -1,0 +1,15 @@
+name = "manuqon-costing-tools"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+# Website files are served from ./public. Only /api/* requests run the Worker code.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# The database is created automatically on the first deploy (needs Wrangler 4.45 or newer).
+[[d1_databases]]
+binding = "DB"
+database_name = "manuqon-db"
+database_id = "46be0ce5-e39a-4154-a35b-0d841855bdf7"
